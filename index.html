@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>데이터 실습실 — Python · SQL · R</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="badge">LOCAL</span><strong>데이터 실습실</strong></div>
+  <div class="top-right">
+    <span class="muted">로그인 없이 브라우저 안에서 실행됩니다</span>
+    <button id="togglePanel" class="ghost">데이터 패널 닫기</button>
+  </div>
+</header>
+
+<main id="layout">
+  <section class="workspace">
+    <div class="toolbar">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-lang="python" aria-selected="true">&lt;/&gt; Python</button>
+        <button role="tab" data-lang="sql" aria-selected="false">⛁ SQL</button>
+        <button role="tab" data-lang="r" aria-selected="false">Σ R</button>
+      </div>
+      <span id="filename" class="filename">main.py</span>
+      <div class="spacer"></div>
+      <button id="guideBtn" class="icon" title="사용 가이드" aria-label="사용 가이드">?</button>
+      <button id="saveBtn" class="ghost">저장</button>
+      <button id="runBtn" class="run">▶ 실행 (Ctrl+Enter)</button>
+    </div>
+    <div id="dropzone" class="upload">
+      <button id="uploadBtn" class="ghost small">⇪ 파일 업로드</button>
+      <span class="muted">CSV — 드래그하거나 클릭해서 업로드 (Python · SQL · R 동시 사용 가능)</span>
+      <input id="fileInput" type="file" accept=".csv,text/csv" multiple hidden>
+    </div>
+    <div id="editor" class="editor"></div>
+    <div id="hsplit" class="hsplit" title="드래그해서 크기 조절"></div>
+    <div class="terminal">
+      <div class="term-head"><span id="termTitle">PYTHON TERMINAL</span><button id="clearBtn" class="icon" title="터미널 지우기" aria-label="터미널 지우기">↻</button></div>
+      <div id="output" class="output" aria-live="polite"></div>
+    </div>
+    <footer class="status">
+      <span id="runtime"><i class="dot"></i>Runtime: Ready</span>
+      <span id="encoding">UTF-8</span>
+      <span id="files" class="files"></span>
+    </footer>
+  </section>
+  <div id="vsplit" class="vsplit" title="드래그해서 크기 조절"></div>
+  <aside id="panel" class="panel">
+    <div class="panel-head"><strong>데이터</strong><span class="muted">업로드한 파일 미리보기</span></div>
+    <div id="dataList" class="data-list"></div>
+  </aside>
+</main>
+
+<dialog id="guide">
+  <h2>실습 환경 사용 가이드</h2>
+  <ol>
+    <li><b>CSV 파일 업로드</b> — 파일 업로드 버튼을 누르거나 에디터 위로 CSV를 끌어다 놓기. 여러 파일 가능, Python · SQL · R에서 동시 사용. 한글 EUC-KR 파일도 자동 인식.</li>
+    <li><b>데이터 미리보기</b> — 오른쪽 데이터 패널에서 컬럼과 샘플 확인. [Python에 삽입] [SQL에 삽입] [R에 삽입] 버튼으로 불러오기 코드 자동 생성.</li>
+    <li><b>Python 실행</b> — pandas, numpy, scikit-learn, matplotlib 등을 브라우저에서 실행. 처음 실행 시 환경 설치로 10~20초.</li>
+    <li><b>SQL 실행</b> — DuckDB 기반. 업로드 파일은 <code>tb_파일명</code> 테이블로 자동 생성. 기본 예제 테이블은 <code>titanic</code>.</li>
+    <li><b>R 실행</b> — webR 기반. 업로드 파일은 <code>read.csv("파일명.csv")</code>로 읽기. 처음 실행 시 설치 시간 소요.</li>
+  </ol>
+  <p class="muted">Ctrl + Enter (Mac: ⌘ + Enter)로 실행. 코드는 [저장] 시 이 브라우저에만 보관.</p>
+  <form method="dialog"><button class="run">시작하기</button></form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/sql/sql.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/r/r.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
